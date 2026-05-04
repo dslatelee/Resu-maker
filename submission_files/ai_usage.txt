@@ -1,0 +1,2 @@
+Generative AI was heavily used throughout the development of this application. I used Codex which was given access to my workspace and guided by AGENTS.md. I also used ChatGPT to generate the favicon image and the avater image pika_slate.png. I used Gemini to help understand project goals as well as for help prompting Codex.
+

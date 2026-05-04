@@ -1,0 +1,293 @@
+/*
+  AI-generated with review for Structura CV / Resu-maker.
+  These styles keep the custom layer small and let Bootstrap handle most layout work.
+*/
+
+body.app-shell {
+  background-color: #e9ecef;
+}
+
+.preview-kicker {
+  color: #f8f9fa;
+}
+
+.preview-stage {
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.08), transparent 35%),
+    linear-gradient(180deg, #243447 0%, #16202a 100%);
+}
+
+.preview-frame {
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 1.5rem;
+}
+
+.resume-preview-scale-shell {
+  width: 794px;
+  min-height: 1123px;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+.resume-paper {
+  width: 794px;
+  max-width: none;
+  min-height: 1123px;
+  height: auto;
+  background-color: #ffffff;
+  color: #212529;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.22);
+  border-radius: 0.35rem;
+  padding: 2rem;
+  transform-origin: top center;
+}
+
+.resume-header {
+  border-bottom: 1px solid rgba(33, 37, 41, 0.18);
+  padding-bottom: 1rem;
+}
+
+.resume-contact {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.resume-contact-block {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.resume-contact-block:last-child {
+  text-align: right;
+}
+
+.preview-stage .btn-outline-light {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.preview-stage .btn-outline-light:hover,
+.preview-stage .btn-outline-light:focus {
+  color: #102235;
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.resume-section-title {
+  letter-spacing: 0.04em;
+}
+
+.resume-modern {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.resume-modern #preview-name {
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.resume-modern .resume-section-title {
+  color: #2c3e50;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 1.32rem !important;
+}
+
+.resume-modern .resume-entry-header h5,
+.resume-modern .resume-entry-header p,
+.resume-modern .resume-bullet-list li,
+.resume-modern .resume-contact-block p,
+.resume-modern .resume-section p {
+  overflow-wrap: anywhere;
+}
+
+.resume-professional {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12pt;
+  line-height: 1.34;
+  padding: 1.7rem 2rem;
+  color: #000000;
+}
+
+.resume-professional,
+.resume-professional * {
+  color: #000000 !important;
+}
+
+.resume-professional .resume-header {
+  border-bottom: none;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.55rem !important;
+}
+
+.resume-professional #preview-name {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem !important;
+  word-break: break-word;
+  text-align: center;
+}
+
+.resume-professional .resume-contact {
+  margin-top: 0.2rem;
+  align-items: flex-start;
+}
+
+.resume-professional .resume-contact-block {
+  font-size: 12pt;
+}
+
+.resume-professional .resume-contact-block:first-child {
+  text-align: left !important;
+}
+
+.resume-professional .resume-contact-block:last-child {
+  text-align: right !important;
+}
+
+.resume-professional .resume-section {
+  margin-top: 0.7rem;
+}
+
+.resume-professional .resume-section:first-of-type {
+  margin-top: 0;
+}
+
+.resume-professional .resume-section-title {
+  font-size: 14pt !important;
+  font-weight: 700;
+  text-transform: none !important;
+  letter-spacing: 0;
+  border-top: 1px solid #000000 !important;
+  border-bottom: none !important;
+  padding-top: 0.42rem !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.45rem !important;
+}
+
+.resume-professional .resume-entry {
+  margin-bottom: 0.9rem !important;
+}
+
+.resume-professional .resume-entry-header h5,
+.resume-professional .resume-entry-header p,
+.resume-professional .resume-bullet-list li,
+.resume-professional .resume-contact-block p,
+.resume-professional .resume-section p {
+  font-size: 12pt;
+  overflow-wrap: anywhere;
+}
+
+.resume-professional .resume-entry-header h5 {
+  font-weight: 700;
+}
+
+.resume-professional .resume-bullet-list {
+  margin-top: 0.15rem;
+}
+
+.resume-bullet-list {
+  padding-left: 1.35rem;
+  margin-bottom: 0;
+}
+
+.resume-paper .resume-bullet-list,
+.resume-paper .resume-bullet-list li {
+  line-height: 1.55;
+}
+
+.resume-paper .resume-bullet-list li {
+  margin-bottom: 0.5rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.resume-paper .resume-bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry,
+.resume-entry-header,
+.resume-section-title {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.resume-export-host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+.resume-export-clone {
+  position: relative;
+  left: auto;
+  top: auto;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  zoom: 1 !important;
+}
+
+@media print {
+  body.app-shell {
+    background: #ffffff !important;
+  }
+
+  aside,
+  .preview-stage > .d-flex > .d-flex {
+    display: none !important;
+  }
+
+  .preview-stage {
+    background: #ffffff !important;
+  }
+
+  .preview-frame {
+    background: #ffffff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .resume-paper {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    max-width: none !important;
+    min-height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .preview-frame {
+    padding: 1rem;
+  }
+
+  .resume-contact {
+    flex-direction: column;
+  }
+
+  .resume-contact-block:last-child {
+    text-align: left;
+  }
+}

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Resu-maker is a single-page resume builder for editing and previewing professional resumes."
+  >
+  <title>Resu-maker</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/lux.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="app-shell">
+  <div class="container-fluid min-vh-100">
+    <div class="row min-vh-100">
+      <aside class="col-12 col-md-5 col-xl-4 border-end bg-light-subtle">
+        <div class="d-flex flex-column h-100 p-3 p-lg-4">
+          <header class="mb-4">
+            <p class="text-uppercase text-muted small mb-1">Resu-maker</p>
+            <h1 class="h3 mb-2">Resume Editor</h1>
+            <p class="mb-0 text-body-secondary">
+              Build your resume section by section in this single-page workspace.
+            </p>
+          </header>
+
+          <nav class="mb-4" aria-label="Resume editor sections">
+            <div class="d-grid gap-2">
+              <button
+                type="button"
+                class="btn btn-primary text-start"
+                data-section="personal-info"
+                aria-label="Open the personal information editor"
+              >
+                Personal Info
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="statement"
+                aria-label="Open the professional statement editor"
+              >
+                Professional Statement
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="education"
+                aria-label="Open the education editor"
+              >
+                Education
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="experience"
+                aria-label="Open the professional experience editor"
+              >
+                Professional Experience
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="projects"
+                aria-label="Open the technical projects editor"
+              >
+                Technical Projects
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="skills"
+                aria-label="Open the skills editor"
+              >
+                Skills
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="leadership"
+                aria-label="Open the leadership and volunteer experience editor"
+              >
+                Leadership &amp; Volunteer
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="certifications"
+                aria-label="Open the certifications editor"
+              >
+                Certifications
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="awards"
+                aria-label="Open the awards editor"
+              >
+                Awards
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-primary text-start"
+                data-section="settings"
+                aria-label="Open the settings editor"
+              >
+                Settings
+              </button>
+            </div>
+          </nav>
+
+          <section
+            id="editor-pane"
+            class="flex-grow-1 rounded-3 border bg-white p-3 p-lg-4"
+            aria-live="polite"
+            aria-label="Resume editor content"
+          >
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+              <h2 class="h5 mb-0">Editor Workspace</h2>
+              <div class="d-flex align-items-center gap-2">
+                <span
+                  id="active-section-label"
+                  class="badge rounded-pill text-bg-primary"
+                  aria-live="polite"
+                >
+                  Personal Info
+                </span>
+                <button
+                  id="save-resume-button"
+                  type="button"
+                  class="btn btn-success btn-sm"
+                  aria-label="Save resume data"
+                >
+                  Save Resume
+                </button>
+              </div>
+            </div>
+            <div id="dynamic-form-container"></div>
+          </section>
+        </div>
+      </aside>
+
+      <main class="col-12 col-md-7 col-xl-8 preview-stage">
+        <div class="d-flex flex-column h-100 p-3 p-lg-4">
+          <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+            <div>
+              <p class="preview-kicker text-uppercase small mb-1">Live Preview</p>
+              <h2 class="h4 mb-0 text-white">Resume Preview</h2>
+            </div>
+            <div class="d-flex flex-column flex-sm-row gap-2">
+              <div class="btn-group" role="group" aria-label="Resume preview style">
+                <button
+                  id="theme-modern-button"
+                  type="button"
+                  class="btn btn-outline-light"
+                  aria-label="Use the modern resume format"
+                >
+                  Modern
+                </button>
+                <button
+                  id="theme-standard-button"
+                  type="button"
+                  class="btn btn-outline-light"
+                  aria-label="Use the professional standard resume format"
+                >
+                  Professional
+                </button>
+              </div>
+              <button
+                id="export-pdf-button"
+                type="button"
+                class="btn btn-warning"
+                aria-label="Export the resume preview as a PDF"
+              >
+                Export PDF
+              </button>
+            </div>
+          </div>
+
+          <section
+            class="preview-frame d-flex justify-content-center align-items-start flex-grow-1 overflow-auto rounded-4"
+            aria-label="Resume preview area"
+          >
+            <div id="resume-preview-scale-shell" class="resume-preview-scale-shell">
+              <article id="resume-preview" class="resume-paper resume-modern" aria-label="A4 resume preview">
+                <header id="preview-header" class="resume-header mb-4">
+                  <h3 id="preview-name" class="display-6 mb-2">Bill Smith</h3>
+                  <div id="preview-contact" class="resume-contact text-body-secondary">
+                    <div id="preview-contact-left" class="resume-contact-block">
+                      <p class="mb-0">bill.smith@vanderbilt.edu</p>
+                      <p class="mb-0">(615) 555-0184</p>
+                    </div>
+                    <div id="preview-contact-right" class="resume-contact-block">
+                      <p class="mb-0">linkedin.com/in/bill-smith</p>
+                      <p class="mb-0">github.com/billsmith</p>
+                    </div>
+                  </div>
+                </header>
+
+                <section id="preview-statement-section" class="resume-section mb-4">
+                  <h4 id="preview-statement-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Professional Statement</h4>
+                  <div id="preview-statement-container">
+                    <p id="preview-statement" class="mb-0">
+                      Computer Science student at Vanderbilt University with hands-on experience building accessible web applications and campus-facing technical tools. Interested in software engineering internships focused on full-stack development and user-centered product work.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-education-section" class="resume-section">
+                  <h4 id="preview-education-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Education</h4>
+                  <div id="preview-education-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      Vanderbilt University, Nashville, TN
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-experience-section" class="resume-section mt-4">
+                  <h4 id="preview-experience-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Professional Experience</h4>
+                  <div id="preview-jobs-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      One sample work experience entry will appear here after the editor loads.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-projects-section" class="resume-section mt-4">
+                  <h4 id="preview-projects-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Technical Projects</h4>
+                  <div id="preview-projects-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      One sample technical project will appear here after the editor loads.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-skills-section" class="resume-section mt-4">
+                  <h4 id="preview-skills-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Skills</h4>
+                  <div id="preview-skills-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      Skills will appear here after the editor loads your saved skill entries.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-leadership-section" class="resume-section mt-4">
+                  <h4 id="preview-leadership-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Leadership &amp; Volunteer Experience</h4>
+                  <div id="preview-leadership-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      This optional section can appear here when leadership or volunteer entries are added.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-certifications-section" class="resume-section mt-4">
+                  <h4 id="preview-certifications-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Certifications</h4>
+                  <div id="preview-certifications-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      Certifications will appear here when they are added.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="preview-awards-section" class="resume-section mt-4">
+                  <h4 id="preview-awards-heading" class="resume-section-title h6 text-uppercase border-bottom pb-2">Awards</h4>
+                  <div id="preview-awards-list" aria-live="polite">
+                    <p class="mb-0 text-body-secondary">
+                      Awards and honors will appear here when they are added.
+                    </p>
+                  </div>
+                </section>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/sweetalert2@11.js"></script>
+  <script src="/js/html2pdf.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
