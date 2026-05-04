@@ -1,0 +1,9 @@
+Electrion Desktop App:
+
+npm install
+npm run start:desktop
+
+By Browser:
+
+node server.js
+open "http://localhost:300" on browser
